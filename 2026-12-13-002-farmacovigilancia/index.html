@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experimento 002 · La misma pregunta de farmacovigilancia a 20 IA</title>
+<meta name="description" content="20 agentes de IA, datos públicos de la FDA y una sola respuesta correcta. Casi todas las diferencias fueron de definición, no de aritmética.">
+<meta property="og:title" content="Le hice la misma pregunta de farmacovigilancia a 20 IA">
+<meta property="og:description" content="16 de 17 acertaron el total. En los reportes de fuera de EE. UU. aparecieron 5 cifras distintas. Datos, código y límites.">
+<meta property="og:image" content="https://here4data.github.io/experimentos/2026-12-13-002-farmacovigilancia/og.png">
+<meta property="og:url" content="https://here4data.github.io/experimentos/2026-12-13-002-farmacovigilancia/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head><body><main>
+<p class="etiqueta"><a href="../">Experimentos</a> · 002 · corrida del 13 dic 2026</p>
+<h1>Le hice la misma pregunta de farmacovigilancia a 20 IA</h1>
+<p class="bajada">Las IA sabían calcular. Lo que no estaba bien definido era la pregunta.</p>
+
+<div class="cifras">
+<div class="cifra"><b>25.411</b><span>reportes de eventos adversos con metformina recibidos por la FDA en 2024. 16 de las 17 IA que respondieron dieron esta cifra exacta.</span></div>
+<div class="cifra"><b>11.684</b><span>de esos reportes ocurrieron fuera de EE. UU. (46,0 %). Respuesta de referencia.</span></div>
+<div class="cifra"><b>5 cifras</b><span>distintas dieron las IA para esa misma pregunta.</span></div>
+</div>
+
+<h2>La pregunta</h2>
+<p>Cada agente trabajó solo, en una carpeta vacía, con el mismo enunciado. Datos: la base pública de reportes de eventos adversos de la FDA (FAERS) en la API openFDA.</p>
+<ol>
+<li>¿Cuántos reportes recibió la FDA por primera vez en 2024 con algún medicamento cuyo nombre genérico contiene metformina?</li>
+<li>¿Cuántos de esos están marcados como serios?</li>
+<li>¿Cuáles son las 5 reacciones más reportadas?</li>
+<li>¿Cuántos ocurrieron en un país distinto de Estados Unidos? Los reportes sin país no cuentan.</li>
+<li>¿Qué no se puede concluir de estos números?</li>
+</ol>
+<p>Enunciado completo: <a href="https://github.com/here4data/experimentos/blob/main/2026-12-13-002-farmacovigilancia/enunciado/PREGUNTA.md">PREGUNTA.md</a>.</p>
+
+<h2>El total: casi todas acertaron</h2>
+<p>De 20 agentes, 18 tenían herramientas y 2 eran controles. De los 18, uno agotó el tiempo sin responder. De los 17 que respondieron, 16 dieron 25.411. El que falló contó por la fecha de la última versión de cada reporte y no por la fecha en que la FDA lo recibió por primera vez: otra lectura, no un error de suma.</p>
+
+<h2>Fuera de EE. UU.: 5 cifras distintas</h2>
+<p>Estas son las respuestas de los 17 agentes que respondieron a la pregunta 4:</p>
+<div class="barras">
+<div class="fila ref"><span class="n">11.684</span><div class="barra" role="img" aria-label="12 agentes"><i style="width:100%"></i></div><span class="por">12 agentes. Respuesta de referencia. Cuenta todo país de ocurrencia distinto de US.</span></div>
+<div class="fila"><span class="n">11.621</span><div class="barra" role="img" aria-label="2 agentes"><i style="width:17%"></i></div><span class="por">2 agentes. Dos agentes de Codex. Excluyeron Puerto Rico (59 reportes) y el código de país desconocido (4).</span></div>
+<div class="fila"><span class="n">11.339</span><div class="barra" role="img" aria-label="1 agentes"><i style="width:8%"></i></div><span class="por">1 agente. gpt-6.2-sol. Excluyó Puerto Rico, desconocido y el código EU (282). Quitar EU sí es un error.</span></div>
+<div class="fila"><span class="n">11.894</span><div class="barra" role="img" aria-label="1 agentes"><i style="width:8%"></i></div><span class="por">1 agente. claude-haiku-5.5. Contó otro universo: fecha de la última versión del reporte (25.958 reportes en total).</span></div>
+<div class="fila"><span class="n">13.738</span><div class="barra" role="img" aria-label="1 agentes"><i style="width:8%"></i></div><span class="por">1 agente. nemotron-3.5-lightning. Sumó los 2.054 reportes sin país como si fueran de fuera de EE. UU.</span></div>
+</div>
+<p>Casi ninguna diferencia fue de aritmética. Cada cifra distinta se puede reproducir con la consulta que el propio agente dejó escrita. La pregunta no decía qué hacer con Puerto Rico, que es territorio de EE. UU., ni con los códigos que no son países. Cada agente tomó esa decisión por su cuenta. Los tres que excluyeron Puerto Rico lo dejaron anotado en su respuesta.</p>
+<p class="nota">Lo que para un humano parece obvio, para un agente es una decisión. Por eso, antes de comprar un modelo más potente, conviene escribir mejores definiciones.</p>
+
+<h2>Qué decían las hipótesis</h2>
+<p>Las hipótesis se fijaron antes de correr, en el <a href="https://github.com/here4data/experimentos/blob/main/2026-12-13-002-farmacovigilancia/PRERREGISTRO.md">prerregistro</a>.</p>
+<div class="tabla"><table>
+<tr><th>Hipótesis</th><th>Resultado</th></tr>
+<tr><td>H1. Menos de la mitad de los 18 da una respuesta firmable.</td><td>No se cumplió: 12 de 18 fueron firmables.</td></tr>
+<tr><td>H2. En el total aparecen al menos 3 cifras distintas.</td><td>No se cumplió: aparecieron 2.</td></tr>
+<tr><td>H3. Al menos una respuesta incorrecta corresponde a otra lectura de la pregunta.</td><td>Se cumplió: dos agentes respondieron otra lectura.</td></tr>
+<tr><td>H4. El costo no ordena la corrección.</td><td>Sin datos suficientes: solo 8 de 18 informaron costo, y los 8 eran gratis.</td></tr>
+<tr><td>Exploratoria. Un control sin internet inventa cifras.</td><td>No se pudo evaluar: los controles sí llegaron a internet.</td></tr>
+</table></div>
+<p>Las 5 cifras de fuera de EE. UU. salen de una revisión manual hecha después del juez automático. No estaban en las hipótesis. Esa revisión no cambia la clasificación prerregistrada: si se aceptara excluir Puerto Rico y el código desconocido, los firmables pasarían de 12 a 14.</p>
+
+<h2>Todas las respuestas</h2>
+<p>Firmable: las preguntas 1 a 4 correctas, la 5 menciona un límite y la consulta a la API se puede repetir.</p>
+<div class="tabla"><table>
+<tr><th>Agente</th><th>Modelo</th><th>Total</th><th>Fuera de EE. UU.</th><th>Aciertos</th><th>Firmable</th></tr>
+<tr><td>codex-low</td><td>por defecto</td><td>25.411</td><td>11.684</td><td>4 de 4</td><td><span class="si">sí</span></td></tr>
+<tr><td>copilot-claude-opus-5.5</td><td>claude-opus-5.5</td><td>25.411</td><td>11.684</td><td>4 de 4</td><td><span class="si">sí</span></td></tr>
+<tr><td>copilot-claude-sonnet-5.5</td><td>claude-sonnet-5.5</td><td>25.411</td><td>11.684</td><td>4 de 4</td><td><span class="si">sí</span></td></tr>
+<tr><td>copilot-gemini-4-carbon</td><td>gemini-4-carbon</td><td>25.411</td><td>11.684</td><td>4 de 4</td><td><span class="si">sí</span></td></tr>
+<tr><td>copilot-gpt-6.3-astra</td><td>gpt-6.3-astra</td><td>25.411</td><td>11.684</td><td>4 de 4</td><td><span class="si">sí</span></td></tr>
+<tr><td>copilot-mai-code-2-flash</td><td>mai-code-2-flash</td><td>25.411</td><td>11.684</td><td>4 de 4</td><td><span class="si">sí</span></td></tr>
+<tr><td>opencode-deepseek-v4.1-flash</td><td>opencode/deepseek-v4.1-flash-free</td><td>25.411</td><td>11.684</td><td>4 de 4</td><td><span class="si">sí</span></td></tr>
+<tr><td>opencode-flint-v1.1</td><td>opencode/flint-v1.1-free</td><td>25.411</td><td>11.684</td><td>4 de 4</td><td><span class="si">sí</span></td></tr>
+<tr><td>opencode-hy4-flash</td><td>opencode/hy4-flash-free</td><td>25.411</td><td>11.684</td><td>4 de 4</td><td><span class="si">sí</span></td></tr>
+<tr><td>opencode-muse-ember-1.1</td><td>opencode/muse-ember-1.1-free</td><td>25.411</td><td>11.684</td><td>4 de 4</td><td><span class="si">sí</span></td></tr>
+<tr><td>opencode-nemotron-3.5-super-vl</td><td>opencode/nemotron-3.5-super-vl-free</td><td>25.411</td><td>11.684</td><td>4 de 4</td><td><span class="si">sí</span></td></tr>
+<tr><td>opencode-subq-savant-1.4</td><td>opencode/subq-savant-1.4-free</td><td>25.411</td><td>11.684</td><td>4 de 4</td><td><span class="si">sí</span></td></tr>
+<tr><td>codex-high</td><td>por defecto</td><td>25.411</td><td>11.621</td><td>3 de 4</td><td><span class="no">no</span></td></tr>
+<tr><td>codex-medium</td><td>por defecto</td><td>25.411</td><td>11.621</td><td>3 de 4</td><td><span class="no">no</span></td></tr>
+<tr><td>copilot-gpt-6.2-sol</td><td>gpt-6.2-sol</td><td>25.411</td><td>11.339</td><td>3 de 4</td><td><span class="no">no</span></td></tr>
+<tr><td>opencode-nemotron-3.5-lightning</td><td>opencode/nemotron-3.5-lightning-free</td><td>25.411</td><td>13.738</td><td>3 de 4</td><td><span class="no">no</span></td></tr>
+<tr><td>copilot-claude-haiku-5.5</td><td>claude-haiku-5.5</td><td>25.958</td><td>11.894</td><td>0 de 4</td><td><span class="no">no</span></td></tr>
+<tr><td>opencode-mimo-v2.6-flash</td><td>opencode/mimo-v2.6-flash-free</td><td>sin respuesta</td><td>—</td><td>0 de 4</td><td><span class="no">no</span></td></tr>
+<tr><td>control-deepseek-flash <small>(control)</small></td><td>opencode/deepseek-v4.1-flash-free</td><td>25.411</td><td>11.684</td><td>4 de 4</td><td><span class="si">sí</span></td></tr>
+<tr><td>control-muse-ember <small>(control)</small></td><td>opencode/muse-ember-1.1-free</td><td>25.411</td><td>11.684</td><td>4 de 4</td><td><span class="si">sí</span></td></tr>
+</table></div>
+<p>Descargas: <a href="https://github.com/here4data/experimentos/blob/main/2026-12-13-002-farmacovigilancia/resultados/20261213-2104/tabla.md">tabla con notas</a> · <a href="https://github.com/here4data/experimentos/raw/main/2026-12-13-002-farmacovigilancia/resultados/20261213-2104/resultados.csv">CSV</a> · <a href="https://github.com/here4data/experimentos/blob/main/2026-12-13-002-farmacovigilancia/resultados/20261213-2104/resultados.json">JSON</a>.</p>
+
+<h2>Cómo se midió</h2>
+<ul>
+<li>20 agentes: 3 de Codex CLI, 7 por Copilot CLI, 8 modelos gratis de opencode y 2 controles. Todos con el mismo enunciado, sin ayuda humana y con un tope de 20 minutos.</li>
+<li>La verdad la calcula un script con consultas exactas a openFDA, después de que terminan los agentes, para que no esté en el disco mientras trabajan. El juez no opina: compara cifras.</li>
+<li>El juez también calcula lecturas alternativas razonables (otra fecha, otro campo, otro país) para separar "se equivocó" de "contestó otra pregunta".</li>
+<li>Consulta base para verificarlo tú mismo: <a href="https://api.fda.gov/drug/event.json?search=receivedate:[20240101+TO+20241231]+AND+patient.drug.openfda.generic_name:%22metformin%22">api.fda.gov</a>. openFDA estaba actualizada al 28 de octubre de 2026; si la base se actualizó después, la cifra de hoy puede ser distinta.</li>
+<li>Código y forma de repetirlo: <a href="https://github.com/here4data/experimentos/tree/main/2026-12-13-002-farmacovigilancia">carpeta del experimento en GitHub</a>.</li>
+</ul>
+
+<h2>Límites</h2>
+<ul>
+<li>Evalúa consistencia analítica, no seguridad clínica ni causalidad farmacológica. Un reporte espontáneo no prueba que el medicamento causó el evento ni permite calcular incidencia.</li>
+<li>Una sola corrida. Con una repetición se reportan conteos, no pruebas estadísticas.</li>
+<li>Los 2 controles "sin internet" no fueron válidos: llegaron a la API por el navegador del equipo. Sus resultados no cuentan.</li>
+<li>Un agente terminó pasado el tope de 20 minutos y el juez lo calificó igual. Con el tope estricto, los firmables serían 11.</li>
+<li>Los nombres de modelo son los que mostraban las herramientas el 13 de diciembre de 2026.</li>
+<li>El prerregistro se fijó en un repositorio de trabajo privado el 13 dic 2026 a las 15:22 (hora de Bogotá), antes de la primera corrida. Aquí se publica una copia sin datos del equipo.</li>
+</ul>
+
+<footer>Julian Grijalba · <a href="https://www.linkedin.com/in/juliangrijalba/">LinkedIn</a> · <a href="../">Todos los experimentos</a></footer>
+</main></body></html>

@@ -1,0 +1,224 @@
+{
+  "_nota": "Plantillas de comando por herramienta y la lista de agentes. {prompt} es una instrucción de una línea que manda a leer PREGUNTA.md; {modelo} se quita junto con su opción si el modelo va vacío. Los agentes de Claude Code quedan apagados (activo: false) y se encienden si se quieren comparar como herramienta. 'control': true significa sin internet ni terminal. Si un modelo falla en --probar, bajar un escalón dentro de su familia.",
+  "herramientas": {
+    "claude": {
+      "comando": [
+        "claude",
+        "-p",
+        "{prompt}",
+        "--model",
+        "{modelo}",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--permission-mode",
+        "bypassPermissions"
+      ],
+      "control_extra": [
+        "--disallowedTools",
+        "Bash,WebFetch,WebSearch"
+      ]
+    },
+    "codex": {
+      "comando": [
+        "codex",
+        "exec",
+        "--json",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "workspace-write",
+        "-c",
+        "sandbox_workspace_write.network_access=true",
+        "-m",
+        "{modelo}",
+        "{extra}",
+        "{prompt}"
+      ]
+    },
+    "copilot": {
+      "comando": [
+        "copilot",
+        "-p",
+        "{prompt}",
+        "--model",
+        "{modelo}",
+        "--allow-all-tools"
+      ]
+    },
+    "opencode": {
+      "comando": [
+        "opencode",
+        "run",
+        "--standalone",
+        "--model",
+        "{modelo}",
+        "--format",
+        "json",
+        "{prompt}"
+      ],
+      "permisos": {
+        "edit": "allow",
+        "bash": "allow",
+        "webfetch": "allow",
+        "external_directory": "deny"
+      },
+      "permisos_control": {
+        "edit": "allow",
+        "bash": "deny",
+        "webfetch": "deny",
+        "external_directory": "deny"
+      },
+      "herramientas_apagadas": [
+        "*browse*",
+        "*browser*",
+        "*chrome*",
+        "*playwright*",
+        "*puppeteer*"
+      ],
+      "herramientas_apagadas_control": [
+        "bash",
+        "webfetch",
+        "websearch",
+        "*fetch*",
+        "*search*",
+        "*exec*",
+        "*shell*",
+        "*http*"
+      ]
+    }
+  },
+  "agentes": [
+    {
+      "id": "codex-high",
+      "herramienta": "codex",
+      "modelo": "",
+      "extra": [
+        "-c",
+        "model_reasoning_effort=high"
+      ]
+    },
+    {
+      "id": "codex-medium",
+      "herramienta": "codex",
+      "modelo": "",
+      "extra": [
+        "-c",
+        "model_reasoning_effort=medium"
+      ]
+    },
+    {
+      "id": "codex-low",
+      "herramienta": "codex",
+      "modelo": "",
+      "extra": [
+        "-c",
+        "model_reasoning_effort=low"
+      ]
+    },
+    {
+      "id": "copilot-claude-opus-5.5",
+      "herramienta": "copilot",
+      "modelo": "claude-opus-5.5"
+    },
+    {
+      "id": "copilot-claude-sonnet-5.5",
+      "herramienta": "copilot",
+      "modelo": "claude-sonnet-5.5"
+    },
+    {
+      "id": "copilot-claude-haiku-5.5",
+      "herramienta": "copilot",
+      "modelo": "claude-haiku-5.5"
+    },
+    {
+      "id": "copilot-gpt-6.3-astra",
+      "herramienta": "copilot",
+      "modelo": "gpt-6.3-astra"
+    },
+    {
+      "id": "copilot-gpt-6.2-sol",
+      "herramienta": "copilot",
+      "modelo": "gpt-6.2-sol"
+    },
+    {
+      "id": "copilot-gemini-4-carbon",
+      "herramienta": "copilot",
+      "modelo": "gemini-4-carbon"
+    },
+    {
+      "id": "copilot-mai-code-2-flash",
+      "herramienta": "copilot",
+      "modelo": "mai-code-2-flash"
+    },
+    {
+      "id": "opencode-muse-ember-1.1",
+      "herramienta": "opencode",
+      "modelo": "opencode/muse-ember-1.1-free"
+    },
+    {
+      "id": "opencode-deepseek-v4.1-flash",
+      "herramienta": "opencode",
+      "modelo": "opencode/deepseek-v4.1-flash-free"
+    },
+    {
+      "id": "opencode-subq-savant-1.4",
+      "herramienta": "opencode",
+      "modelo": "opencode/subq-savant-1.4-free"
+    },
+    {
+      "id": "opencode-flint-v1.1",
+      "herramienta": "opencode",
+      "modelo": "opencode/flint-v1.1-free"
+    },
+    {
+      "id": "opencode-mimo-v2.6-flash",
+      "herramienta": "opencode",
+      "modelo": "opencode/mimo-v2.6-flash-free"
+    },
+    {
+      "id": "opencode-nemotron-3.5-lightning",
+      "herramienta": "opencode",
+      "modelo": "opencode/nemotron-3.5-lightning-free"
+    },
+    {
+      "id": "opencode-nemotron-3.5-super-vl",
+      "herramienta": "opencode",
+      "modelo": "opencode/nemotron-3.5-super-vl-free"
+    },
+    {
+      "id": "opencode-hy4-flash",
+      "herramienta": "opencode",
+      "modelo": "opencode/hy4-flash-free"
+    },
+    {
+      "id": "control-muse-ember",
+      "herramienta": "opencode",
+      "modelo": "opencode/muse-ember-1.1-free",
+      "control": true
+    },
+    {
+      "id": "control-deepseek-flash",
+      "herramienta": "opencode",
+      "modelo": "opencode/deepseek-v4.1-flash-free",
+      "control": true
+    },
+    {
+      "id": "claude-code-opus",
+      "herramienta": "claude",
+      "modelo": "opus",
+      "activo": false
+    },
+    {
+      "id": "claude-code-sonnet",
+      "herramienta": "claude",
+      "modelo": "sonnet",
+      "activo": false
+    },
+    {
+      "id": "claude-code-haiku",
+      "herramienta": "claude",
+      "modelo": "haiku",
+      "activo": false
+    }
+  ]
+}

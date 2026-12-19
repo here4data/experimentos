@@ -1,0 +1,6 @@
+{
+  "_nota": "Solo para herramientas que no informan costo en dólares. Precio de lista en USD por millón de tokens, o por solicitud premium en Copilot. Anota la fecha y la fuente al llenarlo; si queda vacío, la tabla muestra tokens y no dólares.",
+  "_fecha_y_fuente": "",
+  "codex": {"entrada": null, "entrada_cache": null, "salida": null},
+  "copilot_por_solicitud_premium": null
+}
