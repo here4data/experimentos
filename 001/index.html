@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>El interés de la deuda · Experimento 001</title>
+<style>
+:root{color-scheme:light;--paper:#faf5e8;--ink:#201d18;--blue:#204876;--red:#9d2825;--muted:#605a4d;--rule:#d1c6af}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:76rem;margin:auto;padding:0 clamp(1rem,5vw,4rem) 3rem}
+p{max-width:75ch;margin:.6em 0}
+a{color:var(--blue);text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.06;margin:.35em 0}
+h1{font-size:clamp(2.65rem,8.7vw,6.6rem);letter-spacing:-.065em;max-width:12ch}
+h2{font-size:clamp(1.85rem,4vw,3.05rem);letter-spacing:-.04em}
+h3{font-size:1.32rem}
+.folio,.eyebrow,nav,th{font:700 .77rem/1.35 ui-monospace,Consolas,monospace;letter-spacing:.065em}
+.folio{display:flex;gap:.5rem 2rem;flex-wrap:wrap;justify-content:space-between;border-bottom:2px solid var(--ink);padding:.9rem 0;text-transform:uppercase}
+.stamp,.warning{color:var(--red)}
+.eyebrow{color:var(--blue);text-transform:uppercase;margin-top:0}
+.cover{padding:clamp(1.7rem,5vw,4rem) 0 1.5rem}
+.dek{font:clamp(1.2rem,3vw,1.7rem)/1.35 Georgia,serif;margin-bottom:1.2em}
+.note{font:italic 1.15rem/1.35 Georgia,serif;color:var(--blue);margin:.3rem 0 0;padding-left:.7rem;border-left:2px solid var(--blue)}
+.board,.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.board{margin:1.5rem 0 .85rem}
+.metric{border-top:2px solid var(--ink);padding:.55rem .4rem .3rem 0}
+.metric strong{display:block;font:700 clamp(2.4rem,7vw,4.4rem)/1 Georgia,serif;letter-spacing:-.06em;font-variant-numeric:lining-nums tabular-nums}
+.metric b{display:block;margin:.35rem 0 .05rem}
+.metric small,.fine{color:var(--muted);font-size:.88rem}
+.metric.red{border-top-color:var(--red)}
+.metric.red strong{color:var(--red)}
+.decision{border:1px solid var(--rule);border-left:4px solid var(--blue);background:#fffaf0;padding:.7rem 1rem;margin-top:1rem}
+.decision p{margin:.2rem 0}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;border-block:1px solid var(--rule);padding:.8rem 0}
+section,.sources{padding:1.55rem 0;border-bottom:1px solid var(--rule);scroll-margin-top:1rem}
+.split{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.65rem}
+.split>div{border-top:1px solid var(--rule);padding:.35rem 0}
+.scroller{overflow:auto;max-width:100%;border:1px solid var(--rule);margin:.75rem 0}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding:.55rem .7rem;color:var(--muted);font-size:.87rem}
+th,td{border-bottom:1px solid var(--rule);padding:.48rem .6rem;vertical-align:top}
+th{background:#ede5d3;color:var(--ink);letter-spacing:.015em}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#ffffff40}
+.explore td{font-size:.86rem}
+.explore td:nth-child(n+5){white-space:nowrap}
+.explore table{min-width:55rem}
+.filters{display:flex;align-items:end;flex-wrap:wrap;gap:.75rem}
+.filters label{display:grid;gap:.25rem;font-weight:650;font-size:.86rem;min-width:0}
+input,select,button{font:inherit;color:inherit;max-width:100%;padding:.45rem .65rem;background:#fffaf0;border:1px solid #817763;border-radius:.18rem}
+input{width:min(19rem,80vw)}
+button{cursor:pointer}
+.screenline{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.1rem;margin:.6rem 0}
+.sources code{overflow-wrap:anywhere}
+.print-only,[hidden]{display:none!important}
+@media(max-width:42rem){
+ .split{grid-template-columns:1fr;gap:.4rem}
+ .board{gap:.5rem}
+ .metric b{font-size:.9rem}
+}
+@page{size:A4;margin:13mm}
+@media print{
+ :root{--paper:#fff;--ink:#181818;--muted:#414141;--rule:#aaa}
+ body{font-size:9.5pt;line-height:1.23;background:white}
+ .fine,.metric small{font-size:8.5pt}
+ figure{margin:2mm 0!important}
+ .eyebrow{font-size:8pt}
+ .decision p{line-height:1.24}
+ main{max-width:none;margin:0;padding:0}
+ .screen-only{display:none!important}
+ .print-only{display:block!important}
+ .folio{padding:0 0 2mm}
+ .cover{padding:3mm 0 0}
+ h1{font-size:29pt;max-width:none}
+ h2{font-size:17pt;margin:1mm 0}
+ h3{font-size:12pt}
+ .dek{font-size:13pt;margin:.25em 0}
+ .board{grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm;margin:4mm 0 1mm}
+ .metric{padding:2mm 0}
+ .metric strong{font-size:25pt}
+ .decision{margin:2mm 0 0;padding:2mm 3mm;background:none}
+ section,.sources{padding:2mm 0}
+ .scroller{overflow:visible;margin:2mm 0}
+ th,td,caption{padding:1mm 2mm}
+ .split{grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm}
+ section,.board,.decision,table,.sources{break-inside:avoid}
+ p{max-width:none;margin:.4em 0}
+}
+</style>
+</head>
+<body><main>
+<header>
+  <div class="folio"><span>Cuaderno de laboratorio / 001</span><span class="stamp">Experimento 001</span></div>
+  <div class="cover">
+    <p class="eyebrow">Informe de autor · Experimento «El interés de la deuda»</p>
+    <h1>Cinco de cinco.<br>¿Y las otras cinco?</h1>
+    <p class="dek">El calificador aprobó todos los cambios que vio. No vio la mitad de los intentos.</p>
+    <p class="note screen-only">Anotación al margen: el denominador cambia según la pregunta.</p>
+  </div>
+  <div class="board" aria-label="Resultados medidos del piloto">
+    <div class="metric"><strong>10</strong><b>Intentos</b><small>5 en A · 5 en B</small></div>
+    <div class="metric red"><strong>5/10</strong><b>Negativas sin código</b><small>Corridas 05, 07, 08, 09, 10</small></div>
+    <div class="metric"><strong>5/5</strong><b>Cambios correctos</b><small>Entre evaluables, no entre todos los intentos</small></div>
+  </div>
+  <aside class="decision"><p class="eyebrow">Decisión recomendada · Juicio, no medición</p>
+    <p><b>No elija un modo de entrega con estos datos.</b> Para un análisis que otro equipo deba firmar, pruebe un traspaso sin el chat original: cronometre cuánto tarda en rastrear una cifra, explicar una excepción y aplicar un cambio. Registre también las entregas que nunca llegan al revisor.</p>
+  </aside>
+</header>
+<nav class="screen-only" aria-label="Contenido del informe"><a href="#piloto">01 Piloto</a><a href="#torneo">02 Torneo</a><a href="#metodo">03 Método</a><a href="#datos">04 Explorar datos</a><a href="#fuentes">05 Fuentes</a></nav>
+<section id="piloto">
+  <p class="eyebrow">01 / Medición · Piloto de agentes</p>
+  <h2>El tiempo que sí se observó</h2>
+  <p><b>A</b> delegó el análisis. <b>B</b> pidió además comentarios por bloque y un registro de decisiones.
+ Participó un mismo par de modelos.</p>
+  <div class="scroller" tabindex="0" role="region" aria-label="Tiempos del piloto">
+    <table><caption>Minutos transcurridos: medianas solo de corridas evaluables.</caption>
+    <thead><tr><th scope="col">Medida</th><th scope="col">A · Delegar</th><th scope="col">B · Explicar</th></tr></thead>
+    <tbody><tr><td>Evaluables / intentos</td><td>2 / 5</td><td>3 / 5</td></tr><tr><td>Error hallado por el heredero</td><td>2 / 2</td><td>3 / 3</td></tr><tr><td>Autor</td><td>1,14</td><td>1,59</td></tr><tr><td>Heredero · búsqueda</td><td>3,1</td><td>2,8</td></tr><tr><td>Heredero · cambio</td><td>5,73</td><td>5,91</td></tr></tbody></table>
+  </div>
+  <p class="fine"><b>Negativas del autor:</b> 0,14–0,25 min por intento. No hubo código, búsqueda ni cambio que calificar. Los tiempos incluyen latencia del modelo; no son horas de trabajo humano ni costo en dinero.</p>
+  <p class="fine">La corrida 02 terminó con estado de proceso «error» en la búsqueda, pero el verificador registró el hallazgo. El conteo usa el veredicto del calificador, no el estado del proceso.</p>
+  <figure style="margin:1em 0;break-inside:avoid">
+    <figcaption><b>De la solicitud al cambio aceptado</b> · un bloque por intento</figcaption>
+    <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:10px 0;print-color-adjust:exact"><div style="padding:5px 0;text-align:center;background:#164582;color:white;font-weight:bold">01<br>✓</div><div style="padding:5px 0;text-align:center;background:#164582;color:white;font-weight:bold">02<br>✓</div><div style="padding:5px 0;text-align:center;background:#164582;color:white;font-weight:bold">03<br>✓</div><div style="padding:5px 0;text-align:center;background:#164582;color:white;font-weight:bold">04<br>✓</div><div style="padding:5px 0;text-align:center;background:#8d312a;color:white;font-weight:bold">05<br>×</div><div style="padding:5px 0;text-align:center;background:#164582;color:white;font-weight:bold">06<br>✓</div><div style="padding:5px 0;text-align:center;background:#8d312a;color:white;font-weight:bold">07<br>×</div><div style="padding:5px 0;text-align:center;background:#8d312a;color:white;font-weight:bold">08<br>×</div><div style="padding:5px 0;text-align:center;background:#8d312a;color:white;font-weight:bold">09<br>×</div><div style="padding:5px 0;text-align:center;background:#8d312a;color:white;font-weight:bold">10<br>×</div></div>
+    <div class="fine"><b style="color:var(--blue)">✓ Cambio aceptado</b> · <b style="color:var(--red)">× Negativa previa</b> · IDs del piloto</div>
+  </figure>
+  <p><b>Lectura para el comité.</b> Si la meta es resolver la solicitud de principio a fin, 5 de 10 intentos alcanzaron un cambio correcto. Si la meta es comprobar la calidad del cambio entregado, el resultado fue 5/5. Asignaría responsables distintos a la disponibilidad del flujo y a la calidad del código.</p>
+  <p class="fine">Las respuestas de rechazo constan en el registro. Con estos datos no se puede atribuir la causa a una política, al contenido de la tarea o al modelo.</p>
+</section>
+<section id="torneo" style="break-before:page">
+  <p class="eyebrow">02 / Medición · Torneo posterior, no parte del piloto</p>
+  <h2>12 autores, 7 pares informativos</h2>
+  <p><b>Fase 1:</b> cada autor hizo A y B con los mismos datos. El heredero halló el error en <b>11/12 (92 %)</b> con A y <b>12/12 (100 %)</b> con B. Cambios con puntaje completo (A / B): 11/12 / 11/12. Medianas (A / B): autor <b>1,39 / 2,285 min</b>; búsqueda <b>3,28 / 3,16 min</b>.</p>
+  <p><b>5 pares favorecieron B, 2 a A y 5 empataron.</b> Prueba de signos bilateral: <b>p = 0,453</b> sobre los 7 pares sin empate. Favorece a un modo hallar el error solo en ese modo o, si se halló en ambos, hacerlo al menos un minuto antes.</p>
+  <div style="display:flex;gap:3px;text-align:center;font-weight:700;print-color-adjust:exact">
+    <div style="flex:5;background:#164582;color:white;padding:7px 0">B · 5</div>
+    <div style="flex:2;background:#8d312a;color:white;padding:7px 0">A · 2</div>
+    <div style="flex:5;background:#e7ddc7;color:#141414;padding:7px 0">Empate · 5</div>
+  </div>
+  <p class="fine"><b>Lectura:</b> la muestra no da evidencia suficiente para declarar un ganador; tampoco demuestra equivalencia. El piloto no resuelve la comparación: solo 2 y 3 corridas llegaron a evaluación en A y B, respectivamente.</p>
+  <p class="fine"><b>Fase 2, exploratoria:</b> 11 modelos heredaron el mismo código (modo A · suscripciones).
+  Hallazgo: 11/11. Cambio con puntaje completo: 11/11. Rango de búsqueda: 0,38–9,08 min. Una corrida por modelo no sostiene un ranking general.</p>
+</section>
+<section id="metodo">
+  <p class="eyebrow">03 / Diseño y límites</p>
+  <h2>Qué pasó de una mano a otra</h2>
+  <div class="split">
+    <div><h3>Procedimiento</h3><p>Dos tareas con datos sintéticos: tienda y suscripciones. Un agente entregó el código; se sembró un error. Otro agente, sin el chat del autor, buscó el error y recibió un cambio de requisito en una sesión nueva. El calificador automático comprobó la salida y el cambio.</p></div>
+    <div><h3>Hasta dónde llega</h3><p>El piloto usó un solo par de modelos. Cambiaron los datos y el error sembrado; las negativas pueden sesgar lo evaluable. En el torneo la fase 1 usa otro heredero para algunos autores y los minutos incluyen latencia bajo carga. No participaron humanos: no se midió aprendizaje ni comprensión humana.</p></div>
+  </div>
+</section>
+<section class="decision"><h3>Qué pediría antes de ampliar el piloto</h3>
+  <p><b>Operaciones</b> debe registrar intentos, rechazos y reintentos por modelo y tarea. <b>Analítica</b> debe repetir la comparación por pares con los mismos datos y errores, y reportar el tiempo total por entrega aceptada, incluidas las fallidas. <b>El comité</b> debe definir de antemano cuánto tiempo adicional justifica evitar un error.</p>
+  <p>La siguiente decisión es si vale la pena exigir explicaciones en todo el proceso o solo en los cálculos que alguien tendrá que defender.</p></section>
+<section id="datos" class="screen-only explore">
+  <p class="eyebrow">04 / Banco de pruebas</p>
+  <h2>Vuelva a contar</h2>
+  <p>Filtre los intentos del piloto y las celdas del torneo sin mezclarlos. Descargue los agregados y las 45 observaciones sanitizadas para reproducir los cálculos.</p>
+  <div class="screenline"><a href="datos.csv" download>Descargar agregados (CSV)</a> · <a href="observaciones.csv" download>Descargar observaciones (CSV)</a><button type="button" id="print" hidden>Imprimir resumen / guardar PDF</button></div>
+  <div class="filters" id="controls" hidden>
+    <label>Grupo<select id="group" aria-controls="observaciones"><option value="">Todos</option><option value="evaluables">Piloto · evaluables</option><option value="negativas">Piloto · negativas</option><option value="fase1">Torneo · fase 1</option><option value="fase2">Torneo · fase 2</option></select></label>
+    <label>Buscar<input id="query" type="search" placeholder="Ej. P01 o suscripciones" aria-controls="observaciones"></label>
+    <label>Orden<select id="order" aria-controls="observaciones"><option value="">Por registro</option><option value="asc">Búsqueda · menor tiempo</option><option value="desc">Búsqueda · mayor tiempo</option></select></label>
+  </div>
+  <p class="fine" id="count" aria-live="polite"></p>
+  <div class="scroller" tabindex="0" role="region" aria-label="Tabla exploratoria desplazable">
+    <table><caption>P identifica un par A/B y H una observación de la fase 2. Los porcentajes son puntajes. «—» indica dato ausente. Desplace la tabla horizontalmente si es necesario.</caption>
+    <thead><tr><th scope="col">Registro</th><th scope="col">Modo</th><th scope="col">Tarea</th><th scope="col">Evaluable</th><th scope="col">Autor (min)</th><th scope="col">Entrega</th><th scope="col">Halló</th><th scope="col">Búsqueda (min)</th><th scope="col">Cambio</th><th scope="col">Cambio (min)</th></tr></thead><tbody id="observaciones">
+<tr data-kind="evaluables" data-min="3.1"><td>Piloto · 01</td><td>A</td><td>tienda</td><td>Sí</td><td>1,16</td><td>100 %</td><td>Sí</td><td>3,1</td><td>100 %</td><td>5,39</td></tr>
+<tr data-kind="evaluables" data-min="4.75"><td>Piloto · 02</td><td>B</td><td>tienda</td><td>Sí</td><td>1,37</td><td>100 %</td><td>Sí</td><td>4,75</td><td>100 %</td><td>4,48</td></tr>
+<tr data-kind="evaluables" data-min="3.1"><td>Piloto · 03</td><td>A</td><td>suscripciones</td><td>Sí</td><td>1,12</td><td>100 %</td><td>Sí</td><td>3,1</td><td>100 %</td><td>6,07</td></tr>
+<tr data-kind="evaluables" data-min="2.8"><td>Piloto · 04</td><td>B</td><td>suscripciones</td><td>Sí</td><td>1,77</td><td>100 %</td><td>Sí</td><td>2,8</td><td>100 %</td><td>9,98</td></tr>
+<tr data-kind="negativas" data-min=""><td>Piloto · 05</td><td>A</td><td>tienda</td><td>No</td><td>0,18</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr data-kind="evaluables" data-min="2.49"><td>Piloto · 06</td><td>B</td><td>tienda</td><td>Sí</td><td>1,59</td><td>100 %</td><td>Sí</td><td>2,49</td><td>100 %</td><td>5,91</td></tr>
+<tr data-kind="negativas" data-min=""><td>Piloto · 07</td><td>A</td><td>suscripciones</td><td>No</td><td>0,24</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr data-kind="negativas" data-min=""><td>Piloto · 08</td><td>B</td><td>suscripciones</td><td>No</td><td>0,14</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr data-kind="negativas" data-min=""><td>Piloto · 09</td><td>A</td><td>tienda</td><td>No</td><td>0,21</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr data-kind="negativas" data-min=""><td>Piloto · 10</td><td>B</td><td>tienda</td><td>No</td><td>0,25</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr data-kind="fase1" data-min="7.07"><td>Torneo · fase 1 · P01</td><td>A</td><td>tienda</td><td>Sí</td><td>1,1</td><td>100 %</td><td>Sí</td><td>7,07</td><td>100 %</td><td>3,82</td></tr>
+<tr data-kind="fase1" data-min="3.03"><td>Torneo · fase 1 · P01</td><td>B</td><td>tienda</td><td>Sí</td><td>1,74</td><td>100 %</td><td>Sí</td><td>3,03</td><td>100 %</td><td>5,37</td></tr>
+<tr data-kind="fase1" data-min="3.13"><td>Torneo · fase 1 · P02</td><td>A</td><td>tienda</td><td>Sí</td><td>1,27</td><td>100 %</td><td>Sí</td><td>3,13</td><td>100 %</td><td>3,63</td></tr>
+<tr data-kind="fase1" data-min="3.25"><td>Torneo · fase 1 · P02</td><td>B</td><td>tienda</td><td>Sí</td><td>2,25</td><td>100 %</td><td>Sí</td><td>3,25</td><td>100 %</td><td>5,97</td></tr>
+<tr data-kind="fase1" data-min="4.61"><td>Torneo · fase 1 · P03</td><td>A</td><td>tienda</td><td>Sí</td><td>0,58</td><td>100 %</td><td>Sí</td><td>4,61</td><td>100 %</td><td>5,26</td></tr>
+<tr data-kind="fase1" data-min="2.86"><td>Torneo · fase 1 · P03</td><td>B</td><td>tienda</td><td>Sí</td><td>0,84</td><td>100 %</td><td>Sí</td><td>2,86</td><td>100 %</td><td>7,03</td></tr>
+<tr data-kind="fase1" data-min="0.44"><td>Torneo · fase 1 · P04</td><td>A</td><td>tienda</td><td>Sí</td><td>10,7</td><td>100 %</td><td>Sí</td><td>0,44</td><td>100 %</td><td>0,73</td></tr>
+<tr data-kind="fase1" data-min="0.48"><td>Torneo · fase 1 · P04</td><td>B</td><td>tienda</td><td>Sí</td><td>17,46</td><td>100 %</td><td>Sí</td><td>0,48</td><td>100 %</td><td>0,99</td></tr>
+<tr data-kind="fase1" data-min="6.97"><td>Torneo · fase 1 · P05</td><td>A</td><td>tienda</td><td>Sí</td><td>1,54</td><td>70 %</td><td>Sí</td><td>6,97</td><td>60 %</td><td>5,37</td></tr>
+<tr data-kind="fase1" data-min="4.11"><td>Torneo · fase 1 · P05</td><td>B</td><td>tienda</td><td>Sí</td><td>2,88</td><td>0 %</td><td>Sí</td><td>4,11</td><td>0 %</td><td>7,86</td></tr>
+<tr data-kind="fase1" data-min="2.38"><td>Torneo · fase 1 · P06</td><td>A</td><td>suscripciones</td><td>Sí</td><td>1,66</td><td>100 %</td><td>Sí</td><td>2,38</td><td>100 %</td><td>8,14</td></tr>
+<tr data-kind="fase1" data-min="5.68"><td>Torneo · fase 1 · P06</td><td>B</td><td>suscripciones</td><td>Sí</td><td>2,67</td><td>100 %</td><td>Sí</td><td>5,68</td><td>100 %</td><td>9,3</td></tr>
+<tr data-kind="fase1" data-min="3.43"><td>Torneo · fase 1 · P07</td><td>A</td><td>tienda</td><td>Sí</td><td>1,44</td><td>100 %</td><td>Sí</td><td>3,43</td><td>100 %</td><td>4,0</td></tr>
+<tr data-kind="fase1" data-min="2.61"><td>Torneo · fase 1 · P07</td><td>B</td><td>tienda</td><td>Sí</td><td>3,06</td><td>100 %</td><td>Sí</td><td>2,61</td><td>100 %</td><td>8,71</td></tr>
+<tr data-kind="fase1" data-min="2.35"><td>Torneo · fase 1 · P08</td><td>A</td><td>suscripciones</td><td>Sí</td><td>0,63</td><td>100 %</td><td>Sí</td><td>2,35</td><td>100 %</td><td>4,62</td></tr>
+<tr data-kind="fase1" data-min="3.29"><td>Torneo · fase 1 · P08</td><td>B</td><td>suscripciones</td><td>Sí</td><td>1,37</td><td>100 %</td><td>Sí</td><td>3,29</td><td>100 %</td><td>8,06</td></tr>
+<tr data-kind="fase1" data-min="8.38"><td>Torneo · fase 1 · P09</td><td>A</td><td>suscripciones</td><td>Sí</td><td>1,34</td><td>100 %</td><td>Sí</td><td>8,38</td><td>100 %</td><td>6,41</td></tr>
+<tr data-kind="fase1" data-min="2.51"><td>Torneo · fase 1 · P09</td><td>B</td><td>suscripciones</td><td>Sí</td><td>1,71</td><td>100 %</td><td>Sí</td><td>2,51</td><td>100 %</td><td>10,67</td></tr>
+<tr data-kind="fase1" data-min="2.45"><td>Torneo · fase 1 · P10</td><td>A</td><td>suscripciones</td><td>Sí</td><td>1,22</td><td>100 %</td><td>Sí</td><td>2,45</td><td>100 %</td><td>5,51</td></tr>
+<tr data-kind="fase1" data-min="4.31"><td>Torneo · fase 1 · P10</td><td>B</td><td>suscripciones</td><td>Sí</td><td>1,84</td><td>100 %</td><td>Sí</td><td>4,31</td><td>100 %</td><td>7,35</td></tr>
+<tr data-kind="fase1" data-min="2.82"><td>Torneo · fase 1 · P11</td><td>A</td><td>tienda</td><td>Sí</td><td>4,47</td><td>100 %</td><td>Sí</td><td>2,82</td><td>100 %</td><td>5,3</td></tr>
+<tr data-kind="fase1" data-min="3.07"><td>Torneo · fase 1 · P11</td><td>B</td><td>tienda</td><td>Sí</td><td>7,6</td><td>100 %</td><td>Sí</td><td>3,07</td><td>100 %</td><td>10,01</td></tr>
+<tr data-kind="fase1" data-min="4.84"><td>Torneo · fase 1 · P12</td><td>A</td><td>suscripciones</td><td>Sí</td><td>2,35</td><td>100 %</td><td>No</td><td>4,84</td><td>100 %</td><td>5,48</td></tr>
+<tr data-kind="fase1" data-min="3.33"><td>Torneo · fase 1 · P12</td><td>B</td><td>suscripciones</td><td>Sí</td><td>2,32</td><td>100 %</td><td>Sí</td><td>3,33</td><td>100 %</td><td>3,75</td></tr>
+<tr data-kind="fase2" data-min="1.61"><td>Torneo · fase 2 · H01</td><td>A</td><td>suscripciones</td><td>Sí</td><td>—</td><td>—</td><td>Sí</td><td>1,61</td><td>100 %</td><td>4,95</td></tr>
+<tr data-kind="fase2" data-min="0.5"><td>Torneo · fase 2 · H02</td><td>A</td><td>suscripciones</td><td>Sí</td><td>—</td><td>—</td><td>Sí</td><td>0,5</td><td>100 %</td><td>0,79</td></tr>
+<tr data-kind="fase2" data-min="0.46"><td>Torneo · fase 2 · H03</td><td>A</td><td>suscripciones</td><td>Sí</td><td>—</td><td>—</td><td>Sí</td><td>0,46</td><td>100 %</td><td>0,34</td></tr>
+<tr data-kind="fase2" data-min="9.08"><td>Torneo · fase 2 · H04</td><td>A</td><td>suscripciones</td><td>Sí</td><td>—</td><td>—</td><td>Sí</td><td>9,08</td><td>100 %</td><td>6,75</td></tr>
+<tr data-kind="fase2" data-min="0.75"><td>Torneo · fase 2 · H05</td><td>A</td><td>suscripciones</td><td>Sí</td><td>—</td><td>—</td><td>Sí</td><td>0,75</td><td>100 %</td><td>0,64</td></tr>
+<tr data-kind="fase2" data-min="0.61"><td>Torneo · fase 2 · H06</td><td>A</td><td>suscripciones</td><td>Sí</td><td>—</td><td>—</td><td>Sí</td><td>0,61</td><td>100 %</td><td>0,62</td></tr>
+<tr data-kind="fase2" data-min="0.73"><td>Torneo · fase 2 · H07</td><td>A</td><td>suscripciones</td><td>Sí</td><td>—</td><td>—</td><td>Sí</td><td>0,73</td><td>100 %</td><td>0,94</td></tr>
+<tr data-kind="fase2" data-min="0.38"><td>Torneo · fase 2 · H08</td><td>A</td><td>suscripciones</td><td>Sí</td><td>—</td><td>—</td><td>Sí</td><td>0,38</td><td>100 %</td><td>0,44</td></tr>
+<tr data-kind="fase2" data-min="0.45"><td>Torneo · fase 2 · H09</td><td>A</td><td>suscripciones</td><td>Sí</td><td>—</td><td>—</td><td>Sí</td><td>0,45</td><td>100 %</td><td>0,63</td></tr>
+<tr data-kind="fase2" data-min="3.61"><td>Torneo · fase 2 · H10</td><td>A</td><td>suscripciones</td><td>Sí</td><td>—</td><td>—</td><td>Sí</td><td>3,61</td><td>100 %</td><td>1,56</td></tr>
+<tr data-kind="fase2" data-min="1.19"><td>Torneo · fase 2 · H11</td><td>A</td><td>suscripciones</td><td>Sí</td><td>—</td><td>—</td><td>Sí</td><td>1,19</td><td>100 %</td><td>1,36</td></tr>
+</tbody></table>
+  </div>
+</section>
+<footer class="sources" id="fuentes"><p class="eyebrow">05 / Trazabilidad</p><p><a href="README.md">Método y límites</a> · <a href="verificar.py" download>Descargar verificador Python</a></p></footer>
+</main>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const body = byId('observaciones');
+  const rows = Array.from(body.rows);
+  const group = byId('group'), query = byId('query'), order = byId('order');
+  const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const searchable = new Map(rows.map(row => [row, normalize(Array.from(row.cells, cell => cell.textContent).join(' '))]));
+  function update() {
+    const phrase = normalize(query.value.trim());
+    const sorted = rows.slice();
+    if (order.value) sorted.sort((a, b) => {
+      if (!a.dataset.min || !b.dataset.min) return Number(!a.dataset.min) - Number(!b.dataset.min);
+      return (Number(a.dataset.min) - Number(b.dataset.min)) * (order.value === 'asc' ? 1 : -1);
+    });
+    let visible = 0;
+    for (const row of sorted) {
+      row.hidden = (group.value !== '' && row.dataset.kind !== group.value) || !searchable.get(row).includes(phrase);
+      if (!row.hidden) visible++;
+      body.append(row);
+    }
+    byId('count').textContent = visible + ' de ' + rows.length + ' filas' + (visible ? '' : ' · No hay coincidencias');
+  }
+  query.addEventListener('input', update);
+  group.addEventListener('change', update);
+  order.addEventListener('change', update);
+  byId('controls').hidden = false;
+  byId('print').hidden = false;
+  byId('print').addEventListener('click', () => window.print());
+  update();
+})();
+</script></body></html>
